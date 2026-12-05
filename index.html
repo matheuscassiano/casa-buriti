@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa Buriti — infraestrutura 3D</title>
+    <script type="module" crossorigin src="/casa-buriti/assets/index-DaAo0yxA.js"></script>
+    <link rel="modulepreload" crossorigin href="/casa-buriti/assets/three.webgpu-C07gMigD.js">
+    <link rel="stylesheet" crossorigin href="/casa-buriti/assets/index-BTVlFO9-.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <aside id="panel">
+      <header>
+        <h1>Casa Buriti</h1>
+        <p class="sub">Infraestrutura de tecnologia · 3D</p>
+      </header>
+      <section>
+        <h2>Pavimento</h2>
+        <div class="seg" id="floors"></div>
+      </section>
+      <section>
+        <h2>Visual</h2>
+        <div class="seg seg-2" id="render-mode">
+          <button type="button" data-mode="interativo" class="on">Interativo</button>
+          <button type="button" data-mode="render">Render</button>
+        </div>
+        <div id="render-panel" hidden>
+          <p id="render-status" class="render-status" aria-live="polite">Preparando…</p>
+          <div class="range-row">
+            <label for="render-samples">Amostras</label>
+            <select id="render-samples">
+              <option value="64">64 · rascunho</option>
+              <option value="256" selected>256 · bom</option>
+              <option value="1024">1024 · final</option>
+            </select>
+          </div>
+          <button type="button" id="render-save" class="wide-btn">Salvar PNG</button>
+        </div>
+        <div class="range-row">
+          <label for="exposure">Exposição</label>
+          <input id="exposure" type="range" min="0.3" max="2.5" step="0.05" />
+        </div>
+        <div class="range-row">
+          <label for="sun-hour">Hora do sol</label>
+          <input id="sun-hour" type="range" min="5.5" max="18" step="0.25" />
+          <output id="sun-hour-out" for="sun-hour"></output>
+        </div>
+        <div class="range-row">
+          <span>Câmera</span>
+          <div class="mini-actions" id="cameras">
+            <button type="button" data-cam="aerea">Aérea</button>
+            <button type="button" data-cam="fachada">Fachada</button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Cômodos</h2>
+        <div id="room-bar" hidden>
+          <p id="room-name" class="room-name"></p>
+          <div class="seg seg-2" id="room-mode">
+            <button type="button" data-rm="cima">Vista de cima</button>
+            <button type="button" data-rm="interna">Vista interna</button>
+          </div>
+          <button type="button" id="room-exit" class="wide-btn">Sair do cômodo</button>
+        </div>
+        <div id="rooms"></div>
+      </section>
+      <section>
+        <div class="section-head">
+          <h2>Camadas</h2>
+          <div class="mini-actions">
+            <button id="only-house" type="button" title="Esconde toda a infraestrutura e os rótulos">Só a casa</button>
+            <button id="all-layers" type="button" title="Mostra todas as camadas e os rótulos">Tudo</button>
+          </div>
+        </div>
+        <div id="layers"></div>
+        <div id="hydro-legend" class="legend" hidden></div>
+      </section>
+      <section>
+        <h2>Zonas de som</h2>
+        <div id="zones"></div>
+      </section>
+      <section id="info" hidden>
+        <h2 id="info-title">Ponto selecionado</h2>
+        <dl id="info-body"></dl>
+      </section>
+      <footer id="stats"></footer>
+    </aside>
+    <div id="hint">Arraste para girar · roda para zoom · botão direito para mover · clique num ponto ou elemento para detalhes</div>
+  </body>
+</html>

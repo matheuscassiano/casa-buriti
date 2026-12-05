@@ -1,0 +1,2053 @@
+{
+ "_comment": "FONTE ÚNICA de pontos e equipamentos. Edite aqui e rode tools/generate.py. Coordenadas [x, y, z] em metros (ver CLAUDE.md); h_floor = altura acima do piso acabado. Novos pontos vão no FIM da lista para manter a numeração do patch panel.",
+ "zones": {
+  "Z1": "Estar/jantar + cozinha",
+  "Z2": "Área gourmet",
+  "Z3": "Deck / piscina (outdoor)",
+  "Z4": "Suíte master + BWC master",
+  "Z5": "Suíte 2 + BWC suíte 2",
+  "Z6": "Suíte hóspedes + BWC suíte",
+  "Z7": "Escritório",
+  "Z8": "Terraço (outdoor)"
+ },
+ "vlans": {
+  "10": "MGMT",
+  "20": "TRUSTED",
+  "30": "WORK",
+  "40": "IOT",
+  "50": "CAMERAS",
+  "60": "GUEST",
+  "70": "AV",
+  "80": "LAB",
+  "90": "SERVERS"
+ },
+ "devices": [
+  {
+   "id": "T-ESC-RK",
+   "type": "rack",
+   "floor": "T",
+   "room": "ESC",
+   "pos": [
+    2.4,
+    9.05,
+    0.5
+   ],
+   "h_floor": 0,
+   "mount": "piso",
+   "use": "Rack principal 12U–15U (OPNsense, switch core, servidor, NAS, nobreak, amplificador)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F0",
+   "notes": "Medir altura útil do vão sob a escada antes de escolher o rack"
+  },
+  {
+   "id": "T-ESC-FUM",
+   "type": "smoke",
+   "floor": "T",
+   "room": "ESC",
+   "pos": [
+    2.4,
+    9.05,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Detector de fumaça + temperatura do rack",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-ESC-EXA",
+   "type": "exhaust",
+   "floor": "T",
+   "room": "ESC",
+   "pos": [
+    1.3,
+    9.8,
+    2.5
+   ],
+   "h_floor": 2.0,
+   "mount": "parede",
+   "use": "Exaustor com termostato (saída para o corredor lateral)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F0",
+   "notes": "Furo na alvenaria planejado na elevação (não abrir depois)"
+  },
+  {
+   "id": "E-FRE-FIB",
+   "type": "fiber_entry",
+   "floor": "T",
+   "room": "FRE",
+   "pos": [
+    4.4,
+    0.1,
+    0.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Entrada da fibra da operadora (caixa de passagem no muro → eletroduto 1\" até o rack)",
+   "cable": "fibra_operadora",
+   "vlan": null,
+   "phase": "F0",
+   "length_m": 18.5
+  },
+  {
+   "id": "E-FRE-01",
+   "type": "doorbell",
+   "floor": "T",
+   "room": "FRE",
+   "pos": [
+    4.75,
+    0.0,
+    2.0
+   ],
+   "h_floor": 1.5,
+   "mount": "parede",
+   "use": "Videoporteiro PoE junto ao portão (acesso principal)",
+   "cable": "cat6a",
+   "vlan": 50,
+   "phase": "F2",
+   "facing": 270,
+   "patch": "PP1-01",
+   "length_m": 17.7
+  },
+  {
+   "id": "E-FRE-02",
+   "type": "camera",
+   "floor": "T",
+   "room": "FRE",
+   "pos": [
+    6.3,
+    2.45,
+    3.2
+   ],
+   "h_floor": 2.7,
+   "mount": "parede",
+   "use": "Câmera fachada: portão da garagem e calçada",
+   "cable": "cat6a",
+   "vlan": 50,
+   "phase": "F2",
+   "facing": 270,
+   "patch": "PP1-02",
+   "length_m": 15.9
+  },
+  {
+   "id": "E-FRE-03",
+   "type": "camera",
+   "floor": "T",
+   "room": "FRE",
+   "pos": [
+    1.75,
+    2.45,
+    3.2
+   ],
+   "h_floor": 2.7,
+   "mount": "parede",
+   "use": "Câmera fachada esquerda: frente e entrada do corredor lateral",
+   "cable": "cat6a",
+   "vlan": 50,
+   "phase": "F2",
+   "facing": 240,
+   "patch": "PP1-03",
+   "length_m": 12.7
+  },
+  {
+   "id": "E-FRE-04",
+   "type": "gate_motor",
+   "floor": "T",
+   "room": "FRE",
+   "pos": [
+    7.55,
+    0.4,
+    0.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Motor do portão de correr + sensor aberto/fechado (relé no HA)",
+   "cable": "forca+sinal",
+   "vlan": null,
+   "phase": "F2",
+   "notes": "Ponto de força dedicado + eletroduto de sinal até o rack",
+   "length_m": 21.3
+  },
+  {
+   "id": "E-FRE-05",
+   "type": "siren",
+   "floor": "T",
+   "room": "FRE",
+   "pos": [
+    4.0,
+    2.45,
+    3.5
+   ],
+   "h_floor": 3.0,
+   "mount": "parede",
+   "use": "Sirene externa com strobe",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-GAR-01",
+   "type": "rj45",
+   "floor": "T",
+   "room": "GAR",
+   "pos": [
+    7.7,
+    5.0,
+    0.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Reserva (bancada/ferramentas)",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP1-04",
+   "length_m": 16.9
+  },
+  {
+   "id": "T-GAR-02",
+   "type": "rj45",
+   "floor": "T",
+   "room": "GAR",
+   "pos": [
+    7.7,
+    6.8,
+    2.0
+   ],
+   "h_floor": 1.5,
+   "mount": "parede",
+   "use": "Inversor fotovoltaico (monitoramento local)",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F3",
+   "patch": "PP1-05",
+   "length_m": 13.9
+  },
+  {
+   "id": "T-GAR-03",
+   "type": "rj45",
+   "floor": "T",
+   "room": "GAR",
+   "pos": [
+    4.9,
+    6.0,
+    2.0
+   ],
+   "h_floor": 1.5,
+   "mount": "parede",
+   "use": "Medidor de energia no quadro de distribuição (Shelly Pro 3EM ou similar)",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F2",
+   "notes": "Local do QD a confirmar com o projetista elétrico",
+   "patch": "PP1-06",
+   "length_m": 11.9
+  },
+  {
+   "id": "T-GAR-04",
+   "type": "camera",
+   "floor": "T",
+   "room": "GAR",
+   "pos": [
+    7.6,
+    7.9,
+    2.8
+   ],
+   "h_floor": 2.3,
+   "mount": "parede",
+   "use": "Câmera interna da garagem (olhando para o portão)",
+   "cable": "cat6a",
+   "vlan": 50,
+   "phase": "F2",
+   "facing": 270,
+   "patch": "PP1-07",
+   "length_m": 11.8
+  },
+  {
+   "id": "T-GAR-05",
+   "type": "presence",
+   "floor": "T",
+   "room": "GAR",
+   "pos": [
+    6.3,
+    5.3,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença (luz da garagem, alarme)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-HAL-01",
+   "type": "lock",
+   "floor": "T",
+   "room": "HAL",
+   "pos": [
+    4.75,
+    7.25,
+    1.5
+   ],
+   "h_floor": 1.0,
+   "mount": "parede",
+   "use": "Fechadura digital na porta P04 (garagem → hall)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2",
+   "notes": "Confirmar qual é a porta social principal"
+  },
+  {
+   "id": "T-HAL-02",
+   "type": "contact",
+   "floor": "T",
+   "room": "HAL",
+   "pos": [
+    4.75,
+    7.25,
+    2.55
+   ],
+   "h_floor": 2.05,
+   "mount": "parede",
+   "use": "Sensor de abertura P04",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-HAL-03",
+   "type": "presence",
+   "floor": "T",
+   "room": "HAL",
+   "pos": [
+    4.15,
+    7.25,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-HAL-04",
+   "type": "siren",
+   "floor": "T",
+   "room": "HAL",
+   "pos": [
+    4.15,
+    6.8,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sirene interna",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-SHO-01",
+   "type": "rj45",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    4.65,
+    3.6,
+    0.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Mesa / TV futura",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP1-08",
+   "length_m": 15.2
+  },
+  {
+   "id": "T-SHO-02",
+   "type": "rj45",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    1.85,
+    5.9,
+    0.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Cabeceira / reserva",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP1-09",
+   "length_m": 11.2
+  },
+  {
+   "id": "T-SHO-03",
+   "type": "speaker",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    2.8,
+    4.6,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z6",
+   "length_m": 10.3
+  },
+  {
+   "id": "T-SHO-04",
+   "type": "speaker",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    3.7,
+    4.6,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z6",
+   "length_m": 11.2
+  },
+  {
+   "id": "T-SHO-05",
+   "type": "split",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    3.25,
+    6.3,
+    2.7
+   ],
+   "h_floor": 2.2,
+   "mount": "parede",
+   "use": "Split (controle IR/Wi-Fi pelo HA)",
+   "cable": null,
+   "vlan": 40,
+   "phase": "F2",
+   "facing": 270
+  },
+  {
+   "id": "T-SHO-06",
+   "type": "curtain",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    1.85,
+    4.58,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Motor de cortina na J01 (ponto de força no forro)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  },
+  {
+   "id": "T-SHO-07",
+   "type": "contact",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    1.85,
+    4.58,
+    2.6
+   ],
+   "h_floor": 2.1,
+   "mount": "parede",
+   "use": "Sensor de abertura J01",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-SHO-08",
+   "type": "presence",
+   "floor": "T",
+   "room": "SHO",
+   "pos": [
+    3.25,
+    3.2,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-BSH-01",
+   "type": "speaker_moist",
+   "floor": "T",
+   "room": "BSH",
+   "pos": [
+    2.3,
+    7.25,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa estéreo resistente à umidade",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z6",
+   "length_m": 7.3
+  },
+  {
+   "id": "T-EST-01",
+   "type": "rj45",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    7.7,
+    10.3,
+    1.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "TV",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 180,
+   "patch": "PP1-10",
+   "length_m": 13.2
+  },
+  {
+   "id": "T-EST-02",
+   "type": "rj45",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    7.7,
+    10.55,
+    1.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "Console/streamer",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 180,
+   "patch": "PP1-11",
+   "length_m": 13.5
+  },
+  {
+   "id": "T-EST-03",
+   "type": "rj45",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    7.7,
+    10.8,
+    1.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "Soundbar/receiver",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 180,
+   "patch": "PP1-12",
+   "length_m": 13.8
+  },
+  {
+   "id": "T-EST-04",
+   "type": "rj45",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    7.7,
+    11.05,
+    1.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "Reserva",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "facing": 180,
+   "patch": "PP1-13",
+   "length_m": 14.0
+  },
+  {
+   "id": "T-EST-TVC",
+   "type": "conduit",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    7.7,
+    10.7,
+    0.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Eletroduto 1¼\" TV → rack/rodapé (HDMI, reserva 5.1)",
+   "cable": "vazio_guia",
+   "vlan": null,
+   "phase": "F0",
+   "length_m": 14.4
+  },
+  {
+   "id": "T-EST-05",
+   "type": "ha_panel",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    4.2,
+    8.2,
+    1.9
+   ],
+   "h_floor": 1.4,
+   "mount": "parede",
+   "use": "Painel do Home Assistant (tablet PoE na parede)",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F2",
+   "facing": 90,
+   "patch": "PP1-14",
+   "length_m": 9.1
+  },
+  {
+   "id": "T-EST-06",
+   "type": "ap",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    4.8,
+    10.4,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "AP Wi-Fi 7 térreo",
+   "cable": "cat6a",
+   "vlan": 10,
+   "phase": "F1",
+   "patch": "PP1-15",
+   "length_m": 9.1
+  },
+  {
+   "id": "T-EST-07",
+   "type": "speaker",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    3.6,
+    10.9,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z1",
+   "length_m": 8.4
+  },
+  {
+   "id": "T-EST-08",
+   "type": "speaker",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    5.9,
+    10.9,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z1",
+   "length_m": 10.8
+  },
+  {
+   "id": "T-EST-09",
+   "type": "speaker_reserve",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    2.3,
+    11.9,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Reserva surround L (5.1) – só cabo e caixa de passagem",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F0",
+   "length_m": 8.3
+  },
+  {
+   "id": "T-EST-10",
+   "type": "speaker_reserve",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    2.3,
+    9.95,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Reserva surround R (5.1) – só cabo e caixa de passagem",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F0",
+   "length_m": 6.4
+  },
+  {
+   "id": "T-EST-11",
+   "type": "curtain",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    6.3,
+    8.2,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Motor de cortina na P01",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  },
+  {
+   "id": "T-EST-12",
+   "type": "contact",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    6.3,
+    8.2,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de abertura P01",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-EST-13",
+   "type": "contact",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    2.95,
+    12.7,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de abertura P02",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-EST-14",
+   "type": "presence",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    4.8,
+    11.5,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-EST-15",
+   "type": "smoke",
+   "floor": "T",
+   "room": "EST",
+   "pos": [
+    3.6,
+    11.5,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Detector de fumaça",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-COZ-01",
+   "type": "rj45",
+   "floor": "T",
+   "room": "COZ",
+   "pos": [
+    7.7,
+    13.8,
+    1.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "Bancada (tablet/receitas, eletrodoméstico)",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "patch": "PP1-16",
+   "length_m": 16.8
+  },
+  {
+   "id": "T-COZ-02",
+   "type": "speaker",
+   "floor": "T",
+   "room": "COZ",
+   "pos": [
+    5.6,
+    14.3,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z1",
+   "length_m": 13.8
+  },
+  {
+   "id": "T-COZ-03",
+   "type": "speaker",
+   "floor": "T",
+   "room": "COZ",
+   "pos": [
+    7.0,
+    14.3,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z1",
+   "length_m": 15.2
+  },
+  {
+   "id": "T-COZ-04",
+   "type": "gas",
+   "floor": "T",
+   "room": "COZ",
+   "pos": [
+    6.3,
+    15.6,
+    2.7
+   ],
+   "h_floor": 2.2,
+   "mount": "parede",
+   "use": "Detector de gás (próximo ao ponto de gás)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-COZ-05",
+   "type": "leak",
+   "floor": "T",
+   "room": "COZ",
+   "pos": [
+    4.95,
+    14.3,
+    0.55
+   ],
+   "h_floor": 0.05,
+   "mount": "parede",
+   "use": "Sensor de vazamento sob a pia",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-GOU-01",
+   "type": "rj45",
+   "floor": "T",
+   "room": "GOU",
+   "pos": [
+    3.0,
+    15.65,
+    1.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "TV",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 270,
+   "patch": "PP1-17",
+   "length_m": 13.9
+  },
+  {
+   "id": "T-GOU-02",
+   "type": "rj45",
+   "floor": "T",
+   "room": "GOU",
+   "pos": [
+    3.3,
+    15.65,
+    1.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "Reserva TV",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 270,
+   "patch": "PP1-18",
+   "length_m": 14.2
+  },
+  {
+   "id": "T-GOU-03",
+   "type": "speaker",
+   "floor": "T",
+   "room": "GOU",
+   "pos": [
+    2.6,
+    14.2,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z2",
+   "length_m": 10.7
+  },
+  {
+   "id": "T-GOU-04",
+   "type": "speaker",
+   "floor": "T",
+   "room": "GOU",
+   "pos": [
+    3.9,
+    14.2,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z2",
+   "length_m": 12.0
+  },
+  {
+   "id": "T-GOU-05",
+   "type": "presence",
+   "floor": "T",
+   "room": "GOU",
+   "pos": [
+    3.25,
+    14.2,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-SER-01",
+   "type": "rj45",
+   "floor": "T",
+   "room": "SER",
+   "pos": [
+    7.7,
+    17.0,
+    2.0
+   ],
+   "h_floor": 1.5,
+   "mount": "parede",
+   "use": "Controlador da piscina e irrigação (relés no quadro da área de serviço)",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F2",
+   "patch": "PP1-19",
+   "length_m": 19.6
+  },
+  {
+   "id": "T-SER-02",
+   "type": "pool_ctrl",
+   "floor": "T",
+   "room": "SER",
+   "pos": [
+    7.7,
+    17.6,
+    2.0
+   ],
+   "h_floor": 1.5,
+   "mount": "parede",
+   "use": "Automação da piscina: bomba, luz LED, temperatura da água",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  },
+  {
+   "id": "T-SER-03",
+   "type": "irrigation",
+   "floor": "T",
+   "room": "SER",
+   "pos": [
+    7.7,
+    18.1,
+    2.0
+   ],
+   "h_floor": 1.5,
+   "mount": "parede",
+   "use": "Controlador de irrigação (válvula solenoide)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  },
+  {
+   "id": "T-SER-04",
+   "type": "leak",
+   "floor": "T",
+   "room": "SER",
+   "pos": [
+    6.6,
+    16.0,
+    0.55
+   ],
+   "h_floor": 0.05,
+   "mount": "parede",
+   "use": "Sensor de vazamento (máquina de lavar)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "T-SER-05",
+   "type": "contact",
+   "floor": "T",
+   "room": "SER",
+   "pos": [
+    6.17,
+    16.75,
+    2.55
+   ],
+   "h_floor": 2.05,
+   "mount": "parede",
+   "use": "Sensor de abertura P05 (serviço → deck)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "E-DEC-01",
+   "type": "ap_outdoor",
+   "floor": "T",
+   "room": "DEC",
+   "pos": [
+    4.5,
+    15.9,
+    3.1
+   ],
+   "h_floor": 2.6,
+   "mount": "parede",
+   "use": "AP outdoor (deck, piscina, gourmet)",
+   "cable": "cat6a",
+   "vlan": 10,
+   "phase": "F1",
+   "facing": 90,
+   "patch": "PP1-20",
+   "length_m": 14.3
+  },
+  {
+   "id": "E-DEC-02",
+   "type": "camera",
+   "floor": "T",
+   "room": "DEC",
+   "pos": [
+    1.9,
+    15.9,
+    3.2
+   ],
+   "h_floor": 2.7,
+   "mount": "parede",
+   "use": "Câmera fundos: deck, piscina e muro dos fundos",
+   "cable": "cat6a",
+   "vlan": 50,
+   "phase": "F2",
+   "facing": 90,
+   "patch": "PP1-21",
+   "length_m": 12.8
+  },
+  {
+   "id": "E-DEC-03",
+   "type": "speaker_outdoor",
+   "floor": "T",
+   "room": "DEC",
+   "pos": [
+    2.6,
+    15.9,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa outdoor L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "facing": 90,
+   "zone": "Z3",
+   "length_m": 12.4
+  },
+  {
+   "id": "E-DEC-04",
+   "type": "speaker_outdoor",
+   "floor": "T",
+   "room": "DEC",
+   "pos": [
+    5.4,
+    15.9,
+    2.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa outdoor R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "facing": 90,
+   "zone": "Z3",
+   "length_m": 15.2
+  },
+  {
+   "id": "E-LAT-01",
+   "type": "camera",
+   "floor": "T",
+   "room": "LAT",
+   "pos": [
+    1.62,
+    12.6,
+    3.2
+   ],
+   "h_floor": 2.7,
+   "mount": "parede",
+   "use": "Câmera do corredor lateral (olhando para a frente)",
+   "cable": "cat6a",
+   "vlan": 50,
+   "phase": "F2",
+   "facing": 270,
+   "patch": "PP1-22",
+   "length_m": 9.7
+  },
+  {
+   "id": "S-SMA-01",
+   "type": "rj45",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    4.65,
+    4.4,
+    4.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "TV",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 180,
+   "patch": "PP1-23",
+   "length_m": 16.6
+  },
+  {
+   "id": "S-SMA-02",
+   "type": "rj45",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    4.65,
+    4.65,
+    4.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "Reserva TV",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 180,
+   "patch": "PP1-24",
+   "length_m": 16.4
+  },
+  {
+   "id": "S-SMA-03",
+   "type": "rj45",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    1.85,
+    5.9,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Cabeceira / notebook",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP2-01",
+   "length_m": 14.2
+  },
+  {
+   "id": "S-SMA-04",
+   "type": "speaker",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    2.8,
+    4.6,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z4",
+   "length_m": 13.3
+  },
+  {
+   "id": "S-SMA-05",
+   "type": "speaker",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    3.7,
+    4.6,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z4",
+   "length_m": 14.2
+  },
+  {
+   "id": "S-SMA-06",
+   "type": "split",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    3.25,
+    6.3,
+    5.7
+   ],
+   "h_floor": 2.2,
+   "mount": "parede",
+   "use": "Split",
+   "cable": null,
+   "vlan": 40,
+   "phase": "F2",
+   "facing": 270
+  },
+  {
+   "id": "S-SMA-07",
+   "type": "curtain",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    1.85,
+    4.58,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Motor de cortina na J01",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  },
+  {
+   "id": "S-SMA-08",
+   "type": "curtain",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    4.65,
+    5.92,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Motor de cortina na P06 (terraço)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  },
+  {
+   "id": "S-SMA-09",
+   "type": "contact",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    1.85,
+    4.58,
+    5.6
+   ],
+   "h_floor": 2.1,
+   "mount": "parede",
+   "use": "Sensor de abertura J01",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-SMA-10",
+   "type": "contact",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    4.7,
+    5.92,
+    5.55
+   ],
+   "h_floor": 2.05,
+   "mount": "parede",
+   "use": "Sensor de abertura P06",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-SMA-11",
+   "type": "presence",
+   "floor": "S",
+   "room": "SMA",
+   "pos": [
+    3.25,
+    3.2,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-BMA-01",
+   "type": "speaker_moist",
+   "floor": "S",
+   "room": "BMA",
+   "pos": [
+    2.3,
+    7.25,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa estéreo resistente à umidade",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z4",
+   "length_m": 10.3
+  },
+  {
+   "id": "S-TER-01",
+   "type": "speaker_outdoor",
+   "floor": "S",
+   "room": "TER",
+   "pos": [
+    4.9,
+    3.4,
+    5.8
+   ],
+   "h_floor": 2.3,
+   "mount": "parede",
+   "use": "Caixa outdoor L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "facing": 0,
+   "zone": "Z8",
+   "length_m": 16.7
+  },
+  {
+   "id": "S-TER-02",
+   "type": "speaker_outdoor",
+   "floor": "S",
+   "room": "TER",
+   "pos": [
+    4.9,
+    5.3,
+    5.8
+   ],
+   "h_floor": 2.3,
+   "mount": "parede",
+   "use": "Caixa outdoor R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "facing": 0,
+   "zone": "Z8",
+   "length_m": 14.8
+  },
+  {
+   "id": "S-CIR-01",
+   "type": "ap",
+   "floor": "S",
+   "room": "CIR",
+   "pos": [
+    4.4,
+    9.0,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "AP Wi-Fi 7 superior",
+   "cable": "cat6a",
+   "vlan": 10,
+   "phase": "F1",
+   "patch": "PP2-02",
+   "length_m": 10.5
+  },
+  {
+   "id": "S-CIR-02",
+   "type": "smoke",
+   "floor": "S",
+   "room": "CIR",
+   "pos": [
+    5.2,
+    9.0,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Detector de fumaça",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-CIR-03",
+   "type": "presence",
+   "floor": "S",
+   "room": "CIR",
+   "pos": [
+    3.9,
+    7.2,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença (escada/circulação)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-SU2-01",
+   "type": "rj45",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    4.65,
+    12.0,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Mesa",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP2-03",
+   "length_m": 15.7
+  },
+  {
+   "id": "S-SU2-02",
+   "type": "rj45",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    1.85,
+    13.5,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Cabeceira / reserva TV",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP2-04",
+   "length_m": 15.5
+  },
+  {
+   "id": "S-SU2-03",
+   "type": "speaker",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    2.8,
+    12.0,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z5",
+   "length_m": 11.8
+  },
+  {
+   "id": "S-SU2-04",
+   "type": "speaker",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    3.7,
+    12.0,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z5",
+   "length_m": 12.7
+  },
+  {
+   "id": "S-SU2-05",
+   "type": "split",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    3.25,
+    10.15,
+    5.7
+   ],
+   "h_floor": 2.2,
+   "mount": "parede",
+   "use": "Split",
+   "cable": null,
+   "vlan": 40,
+   "phase": "F2",
+   "facing": 90
+  },
+  {
+   "id": "S-SU2-06",
+   "type": "curtain",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    1.85,
+    11.85,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Motor de cortina na J01",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  },
+  {
+   "id": "S-SU2-07",
+   "type": "contact",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    1.85,
+    11.85,
+    5.6
+   ],
+   "h_floor": 2.1,
+   "mount": "parede",
+   "use": "Sensor de abertura J01",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-SU2-08",
+   "type": "presence",
+   "floor": "S",
+   "room": "SU2",
+   "pos": [
+    3.25,
+    13.2,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-BS2-01",
+   "type": "speaker_moist",
+   "floor": "S",
+   "room": "BS2",
+   "pos": [
+    3.25,
+    14.95,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa estéreo resistente à umidade",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z5",
+   "length_m": 15.1
+  },
+  {
+   "id": "S-OFC-RK",
+   "type": "minirack",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.55,
+    15.25,
+    3.5
+   ],
+   "h_floor": 0,
+   "mount": "piso",
+   "use": "Mini rack 10\" do home lab (switch 2.5G/10G, lab)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F0"
+  },
+  {
+   "id": "S-OFC-T1",
+   "type": "trunk",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    15.4,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Tronco 1: Cat6A rack principal ↔ mini rack",
+   "cable": "cat6a",
+   "vlan": "trunk",
+   "phase": "F0",
+   "patch": "PP2-05",
+   "length_m": 22.2
+  },
+  {
+   "id": "S-OFC-T2",
+   "type": "trunk",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    15.5,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Tronco 2: Cat6A rack principal ↔ mini rack",
+   "cable": "cat6a",
+   "vlan": "trunk",
+   "phase": "F0",
+   "patch": "PP2-06",
+   "length_m": 22.2
+  },
+  {
+   "id": "S-OFC-FO",
+   "type": "trunk",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    15.6,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Fibra OM4 (2 pares) rack principal ↔ mini rack, eletroduto 1¼\"",
+   "cable": "fibra_om4",
+   "vlan": "trunk",
+   "phase": "F0",
+   "length_m": 22.4
+  },
+  {
+   "id": "S-OFC-01",
+   "type": "rj45",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    11.0,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Mesa 1 (direto ao rack principal)",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP2-07",
+   "length_m": 17.8
+  },
+  {
+   "id": "S-OFC-02",
+   "type": "rj45",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    11.3,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Mesa 1 (direto ao rack principal)",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP2-08",
+   "length_m": 18.1
+  },
+  {
+   "id": "S-OFC-03",
+   "type": "rj45",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    13.0,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Mesa 2 (direto ao rack principal)",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP2-09",
+   "length_m": 19.8
+  },
+  {
+   "id": "S-OFC-04",
+   "type": "rj45",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    13.3,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Mesa 2 (direto ao rack principal)",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "patch": "PP2-10",
+   "length_m": 20.1
+  },
+  {
+   "id": "S-OFC-05",
+   "type": "rj45",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    7.7,
+    12.1,
+    3.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Equipamento da empresa",
+   "cable": "cat6a",
+   "vlan": 30,
+   "phase": "F0",
+   "patch": "PP2-11",
+   "length_m": 18.9
+  },
+  {
+   "id": "S-OFC-06",
+   "type": "rj45",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    4.9,
+    12.5,
+    4.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "TV / monitor de parede",
+   "cable": "cat6a",
+   "vlan": 40,
+   "phase": "F0",
+   "facing": 0,
+   "patch": "PP2-12",
+   "length_m": 15.7
+  },
+  {
+   "id": "S-OFC-07",
+   "type": "rj45",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    4.9,
+    12.75,
+    4.6
+   ],
+   "h_floor": 1.1,
+   "mount": "parede",
+   "use": "Reserva TV / câmera de videoconferência",
+   "cable": "cat6a",
+   "vlan": 20,
+   "phase": "F0",
+   "facing": 0,
+   "patch": "PP2-13",
+   "length_m": 15.9
+  },
+  {
+   "id": "S-OFC-08",
+   "type": "ap",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    6.3,
+    12.9,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Reserva de AP (cabo na F0, AP opcional se a cobertura do AP da circulação não bastar)",
+   "cable": "cat6a",
+   "vlan": 10,
+   "phase": "F0",
+   "patch": "PP2-14",
+   "length_m": 16.1
+  },
+  {
+   "id": "S-OFC-09",
+   "type": "speaker",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    5.7,
+    12.2,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto L",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z7",
+   "length_m": 14.8
+  },
+  {
+   "id": "S-OFC-10",
+   "type": "speaker",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    6.9,
+    12.2,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Caixa de teto R",
+   "cable": "caixa_2x1.5",
+   "vlan": null,
+   "phase": "F3",
+   "zone": "Z7",
+   "length_m": 16.0
+  },
+  {
+   "id": "S-OFC-11",
+   "type": "split",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    6.3,
+    10.15,
+    5.7
+   ],
+   "h_floor": 2.2,
+   "mount": "parede",
+   "use": "Split (dimensionar para o calor do home lab)",
+   "cable": null,
+   "vlan": 40,
+   "phase": "F2",
+   "facing": 90
+  },
+  {
+   "id": "S-OFC-12",
+   "type": "contact",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    6.3,
+    15.7,
+    5.6
+   ],
+   "h_floor": 2.1,
+   "mount": "parede",
+   "use": "Sensor de abertura J05",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-OFC-13",
+   "type": "presence",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    6.3,
+    11.2,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Sensor de presença",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "S-OFC-14",
+   "type": "smoke",
+   "floor": "S",
+   "room": "OFC",
+   "pos": [
+    6.3,
+    14.5,
+    5.9
+   ],
+   "h_floor": 2.4,
+   "mount": "teto",
+   "use": "Detector de fumaça + temperatura (home lab)",
+   "cable": null,
+   "vlan": null,
+   "phase": "F2"
+  },
+  {
+   "id": "C-COB-WAN2",
+   "type": "conduit",
+   "floor": "C",
+   "room": "COB",
+   "pos": [
+    2.0,
+    3.0,
+    6.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Eletroduto 1\" coberta → rack (2º link: 5G/Starlink, antena)",
+   "cable": "vazio_guia",
+   "vlan": null,
+   "phase": "F0",
+   "length_m": 15.8
+  },
+  {
+   "id": "C-COB-SOL",
+   "type": "conduit",
+   "floor": "C",
+   "room": "COB",
+   "pos": [
+    6.5,
+    3.0,
+    6.8
+   ],
+   "h_floor": 0.3,
+   "mount": "parede",
+   "use": "Eletroduto 1¼\" coberta → garagem (cabos CC dos painéis solares ao inversor)",
+   "cable": "vazio_guia",
+   "vlan": null,
+   "phase": "F0",
+   "length_m": 19.4
+  },
+  {
+   "id": "C-COB-01",
+   "type": "water_level",
+   "floor": "C",
+   "room": "COB",
+   "pos": [
+    2.3,
+    9.5,
+    7.3
+   ],
+   "h_floor": 0.8,
+   "mount": "parede",
+   "use": "Sensor de nível do reservatório de 2.000 L",
+   "cable": null,
+   "vlan": null,
+   "phase": "F3"
+  }
+ ]
+}
