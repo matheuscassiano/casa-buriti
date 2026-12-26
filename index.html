@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Casa Buriti — infraestrutura 3D</title>
-    <script type="module" crossorigin src="/casa-buriti/assets/index-DUwDEAg0.js"></script>
+    <script type="module" crossorigin src="/casa-buriti/assets/index-ySGZtBiT.js"></script>
     <link rel="modulepreload" crossorigin href="/casa-buriti/assets/three.webgpu-B3ELAVFw.js">
     <link rel="modulepreload" crossorigin href="/casa-buriti/assets/pathtrace-DphEvImN.js">
-    <link rel="stylesheet" crossorigin href="/casa-buriti/assets/index-BVyGtJb1.css">
+    <link rel="stylesheet" crossorigin href="/casa-buriti/assets/index-b14Q57AS.css">
   </head>
   <body>
     <div id="app"></div>
@@ -51,7 +51,10 @@
           <span>Câmera</span>
           <div class="mini-actions" id="cameras">
             <button type="button" data-cam="aerea">Aérea</button>
+            <button type="button" data-cam="planta">Planta</button>
             <button type="button" data-cam="fachada">Fachada</button>
+            <button type="button" data-cam="fundos">Fundos</button>
+            <button type="button" data-cam="lateral">Lateral</button>
           </div>
         </div>
       </section>
@@ -106,6 +109,23 @@
       <footer id="stats"></footer>
       <button type="button" id="credits" class="credits-btn">Créditos dos modelos 3D</button>
     </aside>
-    <div id="hint">Arraste para girar · roda para zoom · botão direito para mover · clique num ponto ou elemento para detalhes</div>
+    <div id="nav" role="group" aria-label="Movimento da câmera">
+      <div class="nav-pad">
+        <button type="button" data-nav="giro:-1" aria-label="Girar para a esquerda" title="Girar para a esquerda (Q)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h9a6 6 0 0 1 0 12h-2"/></svg></button>
+        <button type="button" data-nav="frente:1" aria-label="Para a frente" title="Para a frente (W)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></button>
+        <button type="button" data-nav="giro:1" aria-label="Girar para a direita" title="Girar para a direita (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4 4-4 4M20 9h-9a6 6 0 0 0 0 12h2"/></svg></button>
+        <button type="button" data-nav="lado:-1" aria-label="Para a esquerda" title="Para a esquerda (A)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-nav="frente:-1" aria-label="Para trás" title="Para trás (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
+        <button type="button" data-nav="lado:1" aria-label="Para a direita" title="Para a direita (D)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="nav-pad nav-side">
+        <button type="button" data-nav="altura:1" aria-label="Subir" title="Subir (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6M6 20h12"/></svg></button>
+        <button type="button" data-nav="zoom:1" aria-label="Aproximar" title="Aproximar (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" data-nav="altura:-1" aria-label="Descer" title="Descer (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6M6 4h12"/></svg></button>
+        <button type="button" data-nav="zoom:-1" aria-label="Afastar" title="Afastar (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      </div>
+      <button type="button" id="nav-walk" aria-pressed="false">Caminhar</button>
+    </div>
+    <div id="hint"></div>
   </body>
 </html>
