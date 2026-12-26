@@ -1,0 +1,98 @@
+[
+ {
+  "arquivo": "pack-componentes",
+  "titulo": "Computer Components",
+  "autor": "crimsonfalcon",
+  "url": "https://sketchfab.com/3d-models/computer-components-4daeb72925d140809bdfd51634a1908e",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "placa-mae",
+  "titulo": "MotherBoard + Components",
+  "autor": "Daniel Cardona",
+  "url": "https://sketchfab.com/3d-models/motherboard-components-3bc94057328243d4b341a55f59160f8a",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "armazenamento",
+  "titulo": "Storage (SSD, HDD, M.2)",
+  "autor": "Vivien Deroche",
+  "url": "https://sketchfab.com/3d-models/storage-ssd-hdd-m2-bdd5fd67a7674359ab8648204b5c0575",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "cooler",
+  "titulo": "CPU Cooler",
+  "autor": "Fochdog",
+  "url": "https://sketchfab.com/3d-models/cpu-cooler-672a0a74a98c452a862016bee99f3579",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "gpu",
+  "titulo": "Nvidia GeForce RTX 3070 - UPDATED",
+  "autor": "DatSketch",
+  "url": "https://sketchfab.com/3d-models/nvidia-geforce-rtx-3070-updated-29da4e10eb6c427cb72f3ebdf822f89e",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "raspberry-pi",
+  "titulo": "Raspberry Pi 3",
+  "autor": "JoSaCo",
+  "url": "https://sketchfab.com/3d-models/raspberry-pi-3-2d308283fc0f4d27b81f17a2793c5c4d",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "tv",
+  "titulo": "Flat Screen Television",
+  "autor": "HippoStance",
+  "url": "https://sketchfab.com/3d-models/flat-screen-television-f90d4fb91dd34b6791e8d66d00f96591",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "camera",
+  "titulo": "CCTV Camera",
+  "autor": "Smoggybeard",
+  "url": "https://sketchfab.com/3d-models/cctv-camera-e69d5eb37ffb4f188e4d3c84a5d79cdc",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "caixa-teto",
+  "titulo": "Ceiling Speaker",
+  "autor": "spy_dogg",
+  "url": "https://sketchfab.com/3d-models/ceiling-speaker-58580cd22a144b64b2aa9873d429a0b5",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "split",
+  "titulo": "AC - Air Conditioner",
+  "autor": "Auspicious Art and Graphics (AAG)",
+  "url": "https://sketchfab.com/3d-models/ac-air-conditioner-7d6b5831b43546c0ac82b878a78f8434",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "notebook",
+  "titulo": "Laptop",
+  "autor": "Aullwen",
+  "url": "https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "arquivo": "monitor",
+  "titulo": "Computer Monitor Lowpoly Model",
+  "autor": "Marco Zakaria",
+  "url": "https://sketchfab.com/3d-models/computer-monitor-lowpoly-model-1d4ee42eda804b02b05b63721921c1d7",
+  "licenca": "CC BY 4.0",
+  "licenca_url": "http://creativecommons.org/licenses/by/4.0/"
+ }
+]

@@ -1,0 +1,127 @@
+{
+ "textures": {
+  "fachada_pedra": {
+   "src": "Imagem3.png",
+   "box": [
+    222,
+    355,
+    400,
+    682
+   ],
+   "mode": "mapeada",
+   "px": [
+    178,
+    327
+   ]
+  },
+  "muro_frontal": {
+   "src": "Imagem3.png",
+   "box": [
+    0,
+    686,
+    417,
+    930
+   ],
+   "mode": "mapeada",
+   "px": [
+    417,
+    244
+   ]
+  },
+  "muro_faixa_pedra": {
+   "src": "Imagem3.png",
+   "box": [
+    419,
+    686,
+    472,
+    930
+   ],
+   "mode": "mapeada",
+   "px": [
+    53,
+    244
+   ]
+  },
+  "portao": {
+   "src": "Imagem3.png",
+   "box": [
+    493,
+    686,
+    792,
+    926
+   ],
+   "mode": "mapeada",
+   "px": [
+    299,
+    240
+   ]
+  },
+  "porcelanato": {
+   "src": "Imagem3.png",
+   "box": [
+    30,
+    790,
+    330,
+    905
+   ],
+   "mode": "repetida",
+   "px": [
+    300,
+    115
+   ]
+  },
+  "grafiato": {
+   "src": "Imagem3.png",
+   "box": [
+    5,
+    690,
+    400,
+    722
+   ],
+   "mode": "repetida",
+   "px": [
+    395,
+    32
+   ]
+  },
+  "calcada": {
+   "src": "Imagem3.png",
+   "box": [
+    0,
+    940,
+    270,
+    985
+   ],
+   "mode": "repetida",
+   "px": [
+    270,
+    45
+   ]
+  },
+  "grama": {
+   "src": "Imagem1.png",
+   "box": [
+    20,
+    1872,
+    160,
+    1915
+   ],
+   "mode": "repetida",
+   "px": [
+    140,
+    43
+   ]
+  },
+  "deck_madeira": {
+   "src": "procedural",
+   "mode": "repetida"
+  }
+ },
+ "colors": {
+  "branco_fachada": "#d5cfc7",
+  "pergola": "#39201a",
+  "vidro_guarda_corpo": "#cac5bf",
+  "laje_branca": "#b5b3b1",
+  "ceu": "#3c5c85"
+ }
+}

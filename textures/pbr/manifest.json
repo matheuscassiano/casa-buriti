@@ -1,0 +1,111 @@
+{
+ "white_plaster_02": {
+  "size_m": [
+   1.0,
+   1.0
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "stacked_stone_wall": {
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "wood_floor_deck": {
+  "size_m": [
+   1.8,
+   1.8
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "oak_veneer_01": {
+  "size_m": [
+   1.83,
+   1.83
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "rough_linen": {
+  "size_m": [
+   0.271,
+   0.271
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "brown_leather": {
+  "size_m": [
+   0.4,
+   0.4
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "sparse_grass": {
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "interlocking_concrete_pavers": {
+  "size_m": [
+   1.8,
+   1.8
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "concrete_floor_02": {
+  "size_m": [
+   2.0,
+   2.0
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
+ },
+ "porcelanato_90": {
+  "size_m": [
+   0.9,
+   0.9
+  ],
+  "maps": [
+   "diff",
+   "rough"
+  ]
+ }
+}
