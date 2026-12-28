@@ -107,5 +107,16 @@
    "diff",
    "rough"
   ]
+ },
+ "trevo": {
+  "size_m": [
+   0.8,
+   0.8
+  ],
+  "maps": [
+   "diff",
+   "nor",
+   "rough"
+  ]
  }
 }

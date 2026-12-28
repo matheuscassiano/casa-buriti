@@ -2,25 +2,39 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Casa Buriti" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2327855a'/%3E%3Cpath d='M7 16l9-8 9 8v9H7z' fill='%23fff'/%3E%3C/svg%3E" />
     <title>Casa Buriti — infraestrutura 3D</title>
-    <script type="module" crossorigin src="/casa-buriti/assets/index-DyvRdyqN.js"></script>
-    <link rel="modulepreload" crossorigin href="/casa-buriti/assets/three.webgpu-B3ELAVFw.js">
-    <link rel="modulepreload" crossorigin href="/casa-buriti/assets/pathtrace-DphEvImN.js">
-    <link rel="stylesheet" crossorigin href="/casa-buriti/assets/index-b14Q57AS.css">
+    <script type="module" crossorigin src="/casa-buriti/assets/index-vXhZq52M.js"></script>
+    <link rel="modulepreload" crossorigin href="/casa-buriti/assets/three.webgpu-Bq-Id9LQ.js">
+    <link rel="modulepreload" crossorigin href="/casa-buriti/assets/pathtrace-DDV-vDSo.js">
+    <link rel="stylesheet" crossorigin href="/casa-buriti/assets/index-BxpplOLi.css">
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><p id="loading" class="fatal" role="status">Carregando a casa…</p></div>
     <aside id="panel">
+      <div id="sheet-top">
+        <button type="button" id="sheet-grip" aria-label="Abrir ou fechar o painel" aria-expanded="true"><i></i></button>
+        <div id="tabs" role="group" aria-label="Seções do painel">
+          <button type="button" data-tab="comodos">Cômodos</button>
+          <button type="button" data-tab="sim">Moradores</button>
+          <button type="button" data-tab="plantas">Plantas</button>
+          <button type="button" data-tab="visual">Visual</button>
+          <button type="button" data-tab="rede">Rede</button>
+        </div>
+      </div>
       <header>
         <h1>Casa Buriti</h1>
         <p class="sub">Infraestrutura de tecnologia · 3D</p>
       </header>
-      <section>
+      <section data-tab="comodos">
         <h2>Pavimento</h2>
         <div class="seg" id="floors"></div>
       </section>
-      <section>
+      <section data-tab="visual">
         <h2>Visual</h2>
         <div class="seg seg-2" id="render-mode">
           <button type="button" data-mode="interativo" class="on">Interativo</button>
@@ -58,7 +72,7 @@
           </div>
         </div>
       </section>
-      <section>
+      <section data-tab="comodos">
         <h2>Cômodos</h2>
         <div id="room-bar" hidden>
           <p id="room-name" class="room-name"></p>
@@ -70,7 +84,7 @@
         </div>
         <div id="rooms"></div>
       </section>
-      <section id="interior">
+      <section id="interior" data-tab="comodos">
         <h2>Interiores</h2>
         <div class="seg seg-2" id="moveis">
           <button type="button" data-moveis="proposta">Proposta</button>
@@ -82,11 +96,26 @@
         <div class="chips" id="funcoes"></div>
         <div id="room-sheet"></div>
       </section>
-      <section>
+      <section id="sim" data-tab="sim">
+        <h2>Moradores (simulação)</h2>
+        <div class="chips" id="sim-scenes"></div>
+        <p id="sim-hint"></p>
+        <div id="sim-list"></div>
+      </section>
+      <section id="plan-open" data-tab="plantas">
+        <h2>Plantas técnicas</h2>
+        <div class="chips">
+          <button type="button" data-plan="eletrica">Elétrica</button>
+          <button type="button" data-plan="hidraulica">Hidráulica</button>
+          <button type="button" data-plan="rede">Rede e segurança</button>
+        </div>
+        <button type="button" id="plan-relock" class="wide-btn" hidden>Bloquear a rede de novo</button>
+      </section>
+      <section data-tab="rede">
         <h2>Racks</h2>
         <div id="racks" class="chips"></div>
       </section>
-      <section>
+      <section data-tab="plantas">
         <div class="section-head">
           <h2>Camadas</h2>
           <div class="mini-actions">
@@ -97,7 +126,7 @@
         <div id="layers"></div>
         <div id="hydro-legend" class="legend" hidden></div>
       </section>
-      <section>
+      <section data-tab="rede">
         <h2>Zonas de som</h2>
         <div id="zones"></div>
       </section>
@@ -106,8 +135,8 @@
         <dl id="info-body"></dl>
         <button type="button" id="info-bench" class="wide-btn" hidden>Abrir na bancada</button>
       </section>
-      <footer id="stats"></footer>
-      <button type="button" id="credits" class="credits-btn">Créditos dos modelos 3D</button>
+      <footer id="stats" data-tab="rede"></footer>
+      <button type="button" id="credits" class="credits-btn" data-tab="visual">Créditos dos modelos 3D</button>
     </aside>
     <div id="nav" role="group" aria-label="Movimento da câmera">
       <div class="nav-pad">

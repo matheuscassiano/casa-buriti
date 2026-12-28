@@ -14,3 +14,4 @@ Baixadas por `tools/fetch_textures.py`. Licença **CC0** (domínio público), [P
 | `interlocking_concrete_pavers` | piso intertravado | Amal Kumar | 1.8 × 1.8 m |
 | `concrete_floor_02` | concreto, laje e calçada | Rob Tuytel | 2.0 × 2.0 m |
 | `porcelanato_90` | porcelanato Eliane Munari 90×90 com rejunte | gerado pelo script | 0.9 × 0.9 m |
+| `trevo` | forração de trevo do terreno | gerado pelo script | 0.8 × 0.8 m |
